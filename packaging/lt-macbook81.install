@@ -1,0 +1,17 @@
+# The keyboard module's pacman hook calls /usr/bin/ltmb. Removing the package
+# without removing the hook would make every later kernel update fail, so the
+# module is uninstalled first. Names on the boot line stay (harmless).
+pre_remove() {
+  /usr/bin/ltmb uninstall keyboard || true
+}
+
+post_install() {
+  echo "Run 'sudo ltmb install keyboard' to keep the keyboard and trackpad working across kernel updates."
+}
+
+post_upgrade() {
+  # Rewrite the hook only if the module is installed, so it points at /usr/bin/ltmb.
+  if [ -e /etc/pacman.d/hooks/99-lt-macbook81-keyboard.hook ]; then
+    /usr/bin/ltmb install keyboard || true
+  fi
+}

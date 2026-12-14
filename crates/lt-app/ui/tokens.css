@@ -1,0 +1,50 @@
+/* Design tokens (design guide section 3). Same keys in both themes; every
+   style uses var(--...) so the theme can switch while the window is open. */
+:root {
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-pressed: #1e40af;
+  --accent-text: #2563eb;
+  --accent-text-strong: #1e40af;
+  --accent-subtle: #eff6ff;
+  --accent-border: #bfdbfe;
+  --surface: #ffffff;
+  --surface-alt: #f9fafb;
+  --row-hover: #f3f4f6;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --success: #15803d;
+  --warning: #b45309;
+  --error: #b91c1c;
+  --warning-subtle: #fffbeb;
+  --warning-border: #fde68a;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+  --on-accent: #ffffff;
+  --backdrop: rgba(0, 0, 0, 0.3);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --accent-text: #60a5fa;
+  --accent-text-strong: #93c5fd;
+  --accent-subtle: #172554;
+  --accent-border: #1e40af;
+  --surface: #171717;
+  --surface-alt: #262626;
+  --row-hover: #333333;
+  --border: #404040;
+  --border-strong: #525252;
+  --text: #f5f5f5;
+  --text-muted: #a3a3a3;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --error: #f87171;
+  --warning-subtle: #451a03;
+  --warning-border: #92400e;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --on-accent: #ffffff;
+  --backdrop: rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}

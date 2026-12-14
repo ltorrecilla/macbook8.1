@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- LT Macbook 8.1: lets the window run ltmb as root through pkexec.
+     Only /usr/bin/ltmb is covered; every run asks for the admin password. -->
+<policyconfig>
+  <vendor>LT Macbook 8.1</vendor>
+  <action id="org.ltmacbook81.ltmb">
+    <description>Change MacBook8,1 fixes</description>
+    <message>Authentication is required to change boot and driver settings for the MacBook8,1 fixes.</message>
+    <icon_name>preferences-system</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/ltmb</annotate>
+  </action>
+</policyconfig>

@@ -1,0 +1,17 @@
+# LT Macbook 8.1: keep the keyboard and trackpad working after kernel updates.
+# Each kernel build has its own dw_dmac_pci initcall name. This hook adds the
+# new name to /etc/default/limine and rebuilds the boot entries. It runs after
+# any kernel or headers install/upgrade (System.map comes with the headers).
+# It rebuilds the entries itself, so its order relative to Limine's hook does not matter.
+
+[Trigger]
+Type = Path
+Operation = Install
+Operation = Upgrade
+Target = usr/lib/modules/*/vmlinuz
+Target = usr/lib/modules/*/build/System.map
+
+[Action]
+Description = LT Macbook 8.1: adding the keyboard initcall name for new kernels...
+When = PostTransaction
+Exec = /usr/local/bin/ltmb hook keyboard

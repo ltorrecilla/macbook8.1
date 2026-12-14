@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=LT Macbook 8.1
+Comment=Fixes for CachyOS on the 12-inch MacBook (Early 2015)
+Exec=lt-macbook81
+Icon=lt-macbook81
+Terminal=false
+Categories=Settings;System;

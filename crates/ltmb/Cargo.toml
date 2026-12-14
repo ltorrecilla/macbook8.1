@@ -1,0 +1,10 @@
+[package]
+name = "ltmb"
+description = "LT Macbook 8.1 command-line tool"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+lt-core = { path = "../lt-core" }

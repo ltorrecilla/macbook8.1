@@ -1,0 +1,193 @@
+/* Layout and controls (design guide sections 2, 5 and 6). Radius 0, 1 px borders,
+   spacing 4/8/12/16/24 only, shadows on popups only. */
+* { box-sizing: border-box; border-radius: 0; }
+html, body { margin: 0; height: 100%; }
+body {
+  font: 12px/1.4 system-ui, "Noto Sans", sans-serif;
+  color: var(--text);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.muted { color: var(--text-muted); }
+
+/* Header bar: name, description, theme and help. */
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.app-name { font-size: 16px; font-weight: 600; line-height: 20px; }
+.titlebar .spacer { flex: 1; }
+
+/* Buttons (6.3). */
+button {
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  height: 32px;
+  padding: 0 12px;
+  display: inline-flex; align-items: center; gap: 8px;
+  cursor: pointer;
+}
+button:hover { background: var(--row-hover); }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 1px; }
+tr:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; }
+.banner .status { flex: none; }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+button.primary:active:not(:disabled) { background: var(--accent-pressed); }
+button.icon-button { width: 32px; padding: 0; justify-content: center; }
+
+/* Body: what on the left, how on the right (2). */
+.body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 12px;
+  padding: 12px 16px;
+}
+.panel {
+  border: 1px solid var(--border);
+  min-height: 0;
+  overflow: auto;
+}
+.panel.side { background: var(--surface-alt); padding: 12px 16px; }
+.section-header {
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--text-muted);
+  margin: 0 0 8px;
+}
+
+/* Tables (6.2). */
+table { width: 100%; border-collapse: collapse; }
+th {
+  position: sticky; top: 0;
+  background: var(--surface-alt);
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--text-muted);
+  text-align: left; height: 32px; padding: 0 8px;
+  border-bottom: 1px solid var(--border);
+}
+td { height: 32px; padding: 0 8px; border-bottom: 1px solid var(--border); }
+
+/* Status: icon plus word, never colour alone (6.7). */
+.status { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+.status.ok { color: var(--success); }
+.status.warning { color: var(--warning); }
+.status.error { color: var(--error); }
+
+/* Empty state (6.8). */
+.empty {
+  height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; text-align: center; padding: 24px;
+}
+.empty .icon { color: var(--text-muted); }
+
+/* Footer (2). */
+.footer {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+.footer .spacer { flex: 1; }
+
+/* Components table rows (6.2): clicking a row selects it; the checkbox picks it for the action. */
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--row-hover); }
+tbody tr.selected { background: var(--accent-subtle); box-shadow: inset 2px 0 0 var(--accent); }
+td.check, th.check { width: 32px; text-align: center; }
+input[type="checkbox"] { accent-color: var(--accent); width: 14px; height: 14px; margin: 0; }
+.component-name { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+td.reason { color: var(--text-muted); }
+.ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 0; }
+
+/* Details panel. */
+.details-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+.details p { margin: 0 0 16px; }
+.details .block { margin-bottom: 24px; }
+.details table { background: var(--surface); border: 1px solid var(--border); }
+.details td { height: auto; min-height: 32px; padding: 8px; vertical-align: top; }
+.details td.nowrap { white-space: nowrap; }
+.line { display: flex; align-items: flex-start; gap: 8px; }
+
+/* Banners (6.5): one line, icon first. */
+.banner {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 8px 12px; margin-bottom: 12px;
+  border: 1px solid var(--accent-border); background: var(--accent-subtle);
+}
+.banner.warning { border-color: var(--warning-border); background: var(--warning-subtle); }
+.banner.warning .icon { color: var(--warning); }
+.banner.error .icon { color: var(--error); }
+
+/* Advanced options (6.4): closed by default, summary on the right. */
+details.advanced { border-top: 1px solid var(--border); padding-top: 8px; }
+details.advanced summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; height: 28px;
+}
+details.advanced summary::-webkit-details-marker { display: none; }
+details.advanced summary .section-header { margin: 0; }
+details.advanced summary .summary-text { margin-left: auto; color: var(--text-muted); }
+details.advanced .icon.chevron { transition: none; }
+details.advanced label { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+code { font-family: ui-monospace, "Noto Sans Mono", monospace; font-size: 11px; }
+
+/* ---- Dialogs (design guide 6.9) ---- */
+dialog {
+  border: 1px solid var(--border-strong); border-radius: 0; padding: 0;
+  background: var(--surface); color: var(--text);
+  width: 560px; max-width: calc(100vw - 48px); max-height: calc(100vh - 48px);
+  box-shadow: var(--shadow);
+}
+dialog[open] { display: flex; flex-direction: column; }
+dialog::backdrop { background: var(--backdrop); }
+.dialog-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; padding: 16px 16px 8px; }
+.dialog-body { padding: 0 16px 16px; overflow: auto; }
+.dialog-body p { margin: 0 0 12px; }
+.dialog-body ul { margin: 0 0 12px; padding-left: 16px; }
+.dialog-body li { margin-bottom: 4px; }
+.dialog-body h3 { font-size: 12px; font-weight: 600; margin: 0 0 8px; }
+.dialog-body table { border: 1px solid var(--border); }
+.dialog-body td { height: auto; padding: 8px; vertical-align: top; }
+.dialog-body tbody tr { cursor: default; }
+.dialog-body tbody tr:hover { background: none; }
+.dialog-buttons { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border); background: var(--surface-alt); }
+.dialog-buttons .spacer { flex: 1; }
+.progress { height: 4px; background: var(--border); margin: 0 0 12px; overflow: hidden; }
+.progress div { height: 100%; width: 30%; background: var(--accent); animation: slide 1.2s linear infinite; }
+@keyframes slide { from { margin-left: -30%; } to { margin-left: 100%; } }
+.note { display: flex; align-items: center; gap: 8px; color: var(--text-muted); }
+pre.stderr { font-family: ui-monospace, "Noto Sans Mono", monospace; font-size: 11px; white-space: pre-wrap; max-height: 160px; overflow: auto; background: var(--surface-alt); border: 1px solid var(--border); padding: 8px; margin: 0 0 12px; }
+.details .actions { display: flex; gap: 8px; margin-top: 12px; }
+.dialog-body td.nowrap { white-space: nowrap; }
+.field { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.field label { width: 120px; font-weight: 600; }
+select {
+  height: 32px; padding: 0 8px; border: 1px solid var(--border-strong); border-radius: 0;
+  background: var(--surface); color: var(--text); font: inherit; font-size: 13px;
+}
+select:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 1px; }
+.details td.reason, .dialog-body td { overflow-wrap: anywhere; }
+
+/* Components table: the row's own button on the right, the footer installs the picked rows. */
+table.components td.nowrap { white-space: nowrap; }
+th.action, td.action { width: 1%; white-space: nowrap; text-align: right; }
+button.small { height: 24px; padding: 0 8px; font-size: 12px; gap: 4px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+table.components td.reason { width: 100%; }
+/* Details panel: checks as a list (label and status, reason below). */
+ul.check-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); background: var(--surface); }
+ul.check-list li { padding: 8px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+ul.check-list li:last-child { border-bottom: none; }
+.check-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.check-label { font-weight: 600; }

@@ -1,0 +1,8 @@
+#!/bin/sh
+# LT Macbook 8.1: log the battery before and after every sleep, so the drain
+# of each sleep can be read with `ltmb sleep-log` and `ltmb check`.
+# systemd-sleep calls this with $1 = pre|post and $2 = suspend, hibernate,
+# hybrid-sleep or suspend-then-hibernate ($SYSTEMD_SLEEP_ACTION has the step).
+kind="${SYSTEMD_SLEEP_ACTION:-$2}"
+[ -x /usr/bin/ltmb ] && /usr/bin/ltmb sleep-log "$1" "$kind" >/dev/null 2>&1
+exit 0

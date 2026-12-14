@@ -1,0 +1,12 @@
+[package]
+name = "lt-core"
+description = "LT Macbook 8.1: checks and fixes for CachyOS on the MacBook8,1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"

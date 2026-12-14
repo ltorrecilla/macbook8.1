@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LT Macbook 8.1</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="icons.css">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <!-- Header bar (design guide 2). The window buttons and the logo come from the desktop's own title bar. -->
+  <header class="titlebar">
+    <div>
+      <div class="app-name" data-s="appName"></div>
+      <div class="muted" data-s="appDescription"></div>
+    </div>
+    <div class="spacer"></div>
+    <button id="theme-button" class="icon-button" type="button">
+      <span id="theme-icon" class="icon i-moon"></span>
+    </button>
+    <button id="help-button" class="icon-button" type="button" data-s-title="helpTip" data-s-label="help">
+      <span class="icon i-info"></span>
+    </button>
+  </header>
+
+  <main class="body">
+    <!-- What: the components to act on (design guide 2, 6.2). -->
+    <section class="panel" id="components" data-s-label="componentsLabel">
+      <div class="empty">
+        <span class="icon icon-32 i-list-checks"></span>
+        <strong data-s="checking"></strong>
+      </div>
+    </section>
+    <!-- How: details of the selected component. -->
+    <aside class="panel side" id="details" data-s-label="detailsLabel"></aside>
+  </main>
+
+  <footer class="footer">
+    <button id="recheck" type="button" data-s-title="checkAgainTip">
+      <span class="icon i-list-checks"></span><span data-s="checkAgain"></span>
+    </button>
+    <button id="log-button" type="button" disabled data-s-title="logTipEmpty">
+      <span class="icon i-history"></span><span data-s="log"></span>
+    </button>
+    <div class="spacer"></div>
+    <span id="summary" class="muted"></span>
+    <button id="primary" class="primary" type="button" disabled>
+      <span class="icon i-download"></span><span id="primary-label"></span>
+    </button>
+  </footer>
+
+  <!-- Check before acting, progress and results (design guide 6.9). Filled by app.js. -->
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-title"><span id="dialog-icon" class="icon icon-20"></span><span id="dialog-title"></span></div>
+    <div id="dialog-body" class="dialog-body"></div>
+    <div id="dialog-buttons" class="dialog-buttons"></div>
+  </dialog>
+</body>
+</html>

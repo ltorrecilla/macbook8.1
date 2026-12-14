@@ -1,0 +1,61 @@
+# LT Macbook 8.1: local package built from this checkout (no download of the sources).
+# Build and install:  cd packaging && makepkg -si
+
+pkgname=lt-macbook81
+pkgver=0.1.0
+pkgrel=12
+pkgdesc="Fixes for CachyOS on the 12-inch MacBook (Early 2015, MacBook8,1)"
+arch=('x86_64')
+license=('MIT')
+depends=('gcc-libs' 'glibc' 'polkit' 'webkit2gtk-4.1' 'gtk3')
+makedepends=('rust')
+optdepends=('linux-cachyos-headers: System.map, needed to find the keyboard initcall name'
+            'linux-cachyos-lts-headers: same, for the LTS kernel'
+            'dkms: camera, speaker and sleep modules'
+            'git: camera install downloads the pinned driver and firmware extractor'
+            'base-devel: camera and speaker driver builds'
+            'curl: camera firmware and kernel source downloads'
+            'clang: speaker driver build for Clang-built kernels'
+            'lld: same'
+            'python: speaker driver build'
+            'alsa-utils: speaker install sets the Master volume')
+install=lt-macbook81.install
+
+# The sources are the checkout this PKGBUILD lives in.
+_repo="$(realpath "$startdir/..")"
+
+build() {
+  cd "$_repo"
+  # --locked: use exactly the dependency versions in Cargo.lock.
+  CARGO_TARGET_DIR="$srcdir/target" cargo build --release --locked -p ltmb -p lt-app
+}
+
+check() {
+  cd "$_repo"
+  CARGO_TARGET_DIR="$srcdir/target" cargo test --release --locked
+}
+
+package() {
+  install -Dm755 "$srcdir/target/release/ltmb" "$pkgdir/usr/bin/ltmb"
+  install -Dm755 "$srcdir/target/release/lt-macbook81" "$pkgdir/usr/bin/lt-macbook81"
+  install -Dm644 "$_repo/assets/lt-macbook81.desktop" "$pkgdir/usr/share/applications/lt-macbook81.desktop"
+  install -Dm644 "$_repo/crates/lt-app/icons/icon.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/lt-macbook81.png"
+  install -Dm644 "$_repo/assets/brand/lt-macbook81-logo.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/lt-macbook81.svg"
+  install -Dm644 "$_repo/assets/polkit/org.ltmacbook81.ltmb.policy" \
+    "$pkgdir/usr/share/polkit-1/actions/org.ltmacbook81.ltmb.policy"
+  # Speaker driver rebuild after kernel updates; does nothing without that driver.
+  install -Dm644 "$_repo/assets/pacman/99-lt-macbook81-audio.hook" \
+    "$pkgdir/usr/share/libalpm/hooks/99-lt-macbook81-audio.hook"
+  # Battery log before and after every sleep (ltmb sleep-log).
+  install -Dm755 "$_repo/assets/sleep/lt-macbook81-battery" \
+    "$pkgdir/usr/lib/systemd/system-sleep/lt-macbook81-battery"
+  # Speaker driver source for `ltmb install audio` (GPL-2.0-or-later, see NOTICE.md).
+  install -d "$pkgdir/usr/share/lt-macbook81/audio-driver/patch_cirrus"
+  install -m644 "$_repo"/assets/audio/driver/{dkms.conf,Makefile_cirrus,Makefile_cs420x,install.generic.driver.sh,install.azx.driver.sh} \
+    "$pkgdir/usr/share/lt-macbook81/audio-driver/"
+  install -m755 "$_repo"/assets/audio/driver/{dkms_build.sh,install.cirrus.driver.sh} \
+    "$pkgdir/usr/share/lt-macbook81/audio-driver/"
+  install -m644 "$_repo"/assets/audio/driver/patch_cirrus/* "$pkgdir/usr/share/lt-macbook81/audio-driver/patch_cirrus/"
+  install -m644 "$_repo/assets/audio/NOTICE.md" "$pkgdir/usr/share/lt-macbook81/audio-driver/NOTICE.md"
+  install -Dm644 "$_repo/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

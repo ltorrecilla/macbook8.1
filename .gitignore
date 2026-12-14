@@ -1,0 +1,10 @@
+# Rust build output
+/target/
+
+# makepkg output
+/packaging/*.pkg.tar.*
+/packaging/src/
+/packaging/pkg/
+
+# Local cleanup folder
+/_to_delete/

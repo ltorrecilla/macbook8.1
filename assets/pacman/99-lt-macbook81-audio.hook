@@ -1,0 +1,18 @@
+# LT Macbook 8.1: keep the speakers working after kernel updates.
+# The speakers need a patched driver (DKMS package macbook12-audio). DKMS alone
+# cannot rebuild it for CachyOS kernels (Clang, kernel source download), so this
+# hook rebuilds it with the right compiler and a checked, cached kernel source,
+# then rebuilds the boot images. It does nothing when that driver is not
+# registered with DKMS, so it is safe on any machine.
+
+[Trigger]
+Type = Path
+Operation = Install
+Operation = Upgrade
+Target = usr/lib/modules/*/vmlinuz
+Target = usr/lib/modules/*/build/Makefile
+
+[Action]
+Description = LT Macbook 8.1: building the speaker driver for new kernels...
+When = PostTransaction
+Exec = /usr/bin/ltmb hook audio

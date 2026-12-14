@@ -1,0 +1,39 @@
+/* Lucide icons as masks, so they take the current text colour (design guide 7.1). */
+.icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+.icon-14 { width: 14px; height: 14px; }
+.icon-20 { width: 20px; height: 20px; }
+.icon-32 { width: 32px; height: 32px; }
+.i-moon { mask-image: url(icons/moon.svg); -webkit-mask-image: url(icons/moon.svg); }
+.i-sun { mask-image: url(icons/sun.svg); -webkit-mask-image: url(icons/sun.svg); }
+.i-info { mask-image: url(icons/info.svg); -webkit-mask-image: url(icons/info.svg); }
+.i-circle-check { mask-image: url(icons/circle-check.svg); -webkit-mask-image: url(icons/circle-check.svg); }
+.i-triangle-alert { mask-image: url(icons/triangle-alert.svg); -webkit-mask-image: url(icons/triangle-alert.svg); }
+.i-circle-alert { mask-image: url(icons/circle-alert.svg); -webkit-mask-image: url(icons/circle-alert.svg); }
+.i-download { mask-image: url(icons/download.svg); -webkit-mask-image: url(icons/download.svg); }
+.i-trash-2 { mask-image: url(icons/trash-2.svg); -webkit-mask-image: url(icons/trash-2.svg); }
+.i-history { mask-image: url(icons/history.svg); -webkit-mask-image: url(icons/history.svg); }
+.i-keyboard { mask-image: url(icons/keyboard.svg); -webkit-mask-image: url(icons/keyboard.svg); }
+.i-list-checks { mask-image: url(icons/list-checks.svg); -webkit-mask-image: url(icons/list-checks.svg); }
+.i-ellipsis { mask-image: url(icons/ellipsis.svg); -webkit-mask-image: url(icons/ellipsis.svg); }
+.i-chevron-right { mask-image: url(icons/chevron-right.svg); -webkit-mask-image: url(icons/chevron-right.svg); }
+.i-chevron-down { mask-image: url(icons/chevron-down.svg); -webkit-mask-image: url(icons/chevron-down.svg); }
+.i-lock { mask-image: url(icons/lock.svg); -webkit-mask-image: url(icons/lock.svg); }
+.i-copy { mask-image: url(icons/copy.svg); -webkit-mask-image: url(icons/copy.svg); }
+.i-x { mask-image: url(icons/x.svg); -webkit-mask-image: url(icons/x.svg); }
+.i-gauge { mask-image: url(icons/gauge.svg); -webkit-mask-image: url(icons/gauge.svg); }
+.i-camera { mask-image: url(icons/camera.svg); -webkit-mask-image: url(icons/camera.svg); }
+.i-speaker { mask-image: url(icons/volume-2.svg); -webkit-mask-image: url(icons/volume-2.svg); }
+.i-bluetooth { mask-image: url(icons/bluetooth.svg); -webkit-mask-image: url(icons/bluetooth.svg); }
+.i-printer { mask-image: url(icons/printer.svg); -webkit-mask-image: url(icons/printer.svg); }
