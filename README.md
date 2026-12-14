@@ -28,6 +28,17 @@ Fixes for CachyOS on the 12-inch MacBook (Early 2015, MacBook8,1), in one app. P
 | Camera | No FaceTime HD camera | Driver (DKMS) and firmware |
 | Printers | Many packages and settings to find by hand | Print service, network discovery, USB printers and the KDE Printers page |
 
+### Battery with the lid closed
+
+Measured overnight on a MacBook8,1 with the Sleep fix installed (`ltmb sleep-log`):
+
+| Sleep mode | Lid closed | Battery used | Average power | Battery level |
+| --- | --- | --- | --- | --- |
+| Deep sleep (with this app) | 8 h 30 min | 120 mAh | 0.12 W | 92% to 89% |
+| Light sleep (CachyOS default) | | | about 4 W | |
+
+About 3% per night, so a full battery lasts roughly 11 days closed. In light sleep the 39.7 Wh battery would be empty in about 10 hours. Keyboard, trackpad and Bluetooth work after waking (lid or power key).
+
 Status, open work and test results: [tracker](docs/tracker.md). Hibernation does not work yet.
 
 ## Install
