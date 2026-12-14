@@ -5,7 +5,9 @@
 <h1 align="center">LT Macbook 8.1</h1>
 
 <p align="center">
-  <a href="https://github.com/ltorrecilla/macbook8.1/releases/latest"><img src="https://img.shields.io/github/v/release/ltorrecilla/macbook8.1?label=Download&amp;style=for-the-badge" alt="Download the latest release"></a>
+  <a href="https://github.com/ltorrecilla/macbook8.1/releases/download/v0.1.0/lt-macbook81-0.1.0-12-x86_64.pkg.tar.zst"><img src="https://img.shields.io/badge/Download-0.1.0-6366f1?style=for-the-badge" alt="Download LT Macbook 8.1 0.1.0 (pacman package)"></a>
+  <br>
+  <sub><a href="https://github.com/ltorrecilla/macbook8.1/releases">All releases</a></sub>
 </p>
 
 Fixes for CachyOS on the 12-inch MacBook (Early 2015, MacBook8,1), in one app. Pick the fixes in a window, see what would change, apply them with your admin password, and keep them working across kernel updates. Personal project.
@@ -30,7 +32,7 @@ Status, open work and test results: [tracker](docs/tracker.md). Hibernation does
 
 Needs a MacBook8,1 with CachyOS and the Limine boot loader, and the headers of every installed kernel (`linux-cachyos-headers`, `linux-cachyos-lts-headers`).
 
-**Easiest:** download `lt-macbook81-<version>-x86_64.pkg.tar.zst` from the [latest release](https://github.com/ltorrecilla/macbook8.1/releases/latest) and install it:
+**Easiest:** download [lt-macbook81-0.1.0-12-x86_64.pkg.tar.zst](https://github.com/ltorrecilla/macbook8.1/releases/download/v0.1.0/lt-macbook81-0.1.0-12-x86_64.pkg.tar.zst) (or the newest from [Releases](https://github.com/ltorrecilla/macbook8.1/releases)) and install it:
 
 ```fish
 sudo pacman -U ~/Downloads/lt-macbook81-*-x86_64.pkg.tar.zst
