@@ -15,7 +15,7 @@ Fixes for CachyOS on the 12-inch MacBook (Early 2015, MacBook8,1), in one app. P
 | Module | Without it | With it |
 | --- | --- | --- |
 | Keyboard and trackpad | Dead after some kernel updates | A pacman hook adds the boot option for every new kernel |
-| Speakers | No sound, or quiet and harsh | Patched driver rebuilt after every kernel update, one speaker output with an EQ |
+| Speakers | No sound, or quiet and harsh | Patched driver rebuilt after every kernel update, one speaker output with a built-in EQ: an Apple-style curve (bass lift, tamed mids and harsh highs), then fine-tuned by ear on a MacBook8,1 |
 | Bluetooth | No controller | Patched ACPI table in every boot image |
 | Sleep | Light sleep drains the battery; deep sleep kills keyboard, trackpad and Bluetooth | Deep sleep with a small module that restores them on wake; battery use per sleep in `ltmb sleep-log` |
 | CPU limit | Runs hot | Top speed capped at 1300, 1600 or 2000 MHz |

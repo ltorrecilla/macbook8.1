@@ -5,7 +5,7 @@ First public release. An app that makes CachyOS work well on the 12-inch MacBook
 ## What it fixes
 
 - **Keyboard and trackpad:** keeps the built-in keyboard and trackpad working after every kernel update (pacman hook adds the needed boot option for each new kernel).
-- **Speakers:** patched CS4208 driver, rebuilt automatically after kernel updates, plus one speaker output with an EQ tuned for this MacBook.
+- **Speakers:** patched CS4208 driver, rebuilt automatically after kernel updates, plus one speaker output with a built-in EQ. The EQ starts from an Apple-style curve (bass lift, tamed mids and harsh highs, +6 dB preamp) and was then fine-tuned by ear on a MacBook8,1. It is an approximation, not Apple's own tuning.
 - **Bluetooth:** builds a patched ACPI table from your own machine's table, so the Bluetooth controller is found.
 - **Sleep:** real deep sleep. A small kernel module restores the keyboard, trackpad and Bluetooth controllers on wake; the lid or the power key wakes the laptop. Measured: about 0.12 W while closed (roughly 3% battery per night), against about 4 W with the default light sleep. `ltmb sleep-log` shows the battery used by every sleep.
 - **CPU limit:** optional cap at 1300, 1600 or 2000 MHz to keep it cooler.
