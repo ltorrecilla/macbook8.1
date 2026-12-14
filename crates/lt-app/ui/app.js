@@ -182,7 +182,7 @@ function rowAction(c) {
   const choiceChanged = c.choice && c.installed && chosen(c) !== c.choice.current;
   // Working already: the Status column says so, so only a quiet word here and
   // no Install button (it would only answer "already in place").
-  if (c.status === "ok" && !choiceChanged) {
+  if (c.status === "ok" && !choiceChanged && (c.installed || !c.optional)) {
     return c.installed
       ? el("span", { class: "muted" }, S.rowInstalled)
       : el("span", { class: "muted", title: S.rowInPlaceTip }, S.rowInPlace);

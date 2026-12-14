@@ -49,6 +49,9 @@ pub struct ComponentView {
     pub choice: Option<Choice>,
     /// Keyboard: offer "remove added names" in Advanced options.
     pub remove_names_option: bool,
+    /// An extra the user may want even when everything is OK (the CPU limit):
+    /// the window keeps offering Install until it is installed.
+    pub optional: bool,
     /// Problems that affect the whole component; shown as banners.
     pub notes: Vec<Finding>,
 }
@@ -135,6 +138,7 @@ fn keyboard_view(sys: &System) -> Option<ComponentView> {
         rows,
         choice: None,
         remove_names_option: true,
+        optional: false,
         notes: state.notes,
     })
 }
@@ -218,6 +222,7 @@ fn cpu_view(sys: &System) -> Option<ComponentView> {
             unit: "MHz",
         }),
         remove_names_option: false,
+        optional: true,
         notes: state.notes,
     })
 }
@@ -258,6 +263,7 @@ fn camera_view(sys: &System) -> Option<ComponentView> {
         rows,
         choice: None,
         remove_names_option: false,
+        optional: false,
         notes: state.notes,
     })
 }
@@ -297,6 +303,7 @@ fn audio_view(sys: &System) -> Option<ComponentView> {
         rows,
         choice: None,
         remove_names_option: false,
+        optional: false,
         notes: state.notes,
     })
 }
@@ -331,6 +338,7 @@ fn printers_view(sys: &System) -> Option<ComponentView> {
         rows,
         choice: None,
         remove_names_option: false,
+        optional: false,
         notes: Vec::new(),
     })
 }
@@ -370,6 +378,7 @@ fn sleep_view(sys: &System) -> Option<ComponentView> {
         rows,
         choice: None,
         remove_names_option: false,
+        optional: false,
         notes: state.notes,
     })
 }
@@ -419,6 +428,7 @@ fn bluetooth_view(sys: &System) -> Option<ComponentView> {
         rows,
         choice: None,
         remove_names_option: false,
+        optional: false,
         notes: Vec::new(),
     })
 }

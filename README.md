@@ -12,6 +12,10 @@
 
 Fixes for CachyOS on the 12-inch MacBook (Early 2015, MacBook8,1), in one app. Pick the fixes in a window, see what would change, apply them with your admin password, and keep them working across kernel updates. Personal project.
 
+<p align="center">
+  <img src="img/screenshot.png" alt="The LT Macbook 8.1 window: one row per fix with its status, details of the selected fix on the right" width="800">
+</p>
+
 ## What it fixes
 
 | Module | Without it | With it |

@@ -8,3 +8,6 @@
 
 # Local cleanup folder
 /_to_delete/
+
+# Transfer leftovers
+/img/*.b64
